@@ -4,8 +4,8 @@
 
 ifeq ($(findstring zluda,$(WITHOUT_ZLUDA_LIBS)),)
 
-ZLUDA_VER := v7-preview.15
-ZLUDA_SHA := 86ec0a9
+ZLUDA_VER := v7-preview.21
+ZLUDA_SHA := eb89ae3
 ZLUDA_TARBALL := zluda-windows-$(ZLUDA_SHA).zip
 DIST_ZLUDA_DIR := $(DST_LIBDIR)/wine/zluda-libs/zluda
 DIST_ZLUDA := $(OBJ)/.zluda-dist
