@@ -734,6 +734,10 @@ $(eval $(call rules-makedep,lsteamclient,i386))
 $(eval $(call rules-makedep,lsteamclient,x86_64))
 $(eval $(call rules-makedep,lsteamclient,aarch64))
 
+$(OBJ)/.lsteamclient-post-source: patches-source
+	$(foreach p,$(shell find $(PATCHES_SRC)/lsteamclient/ -name "*.patch" | sort),patch -d $(LSTEAMCLIENT_SRC) -Np1 -i $(p) &&) true
+	touch $@
+
 
 ##
 ## openxr
