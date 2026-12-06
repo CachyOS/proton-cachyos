@@ -2020,6 +2020,7 @@ class Session:
         self.check_environment("PROTON_PREFER_SDL", "sdlinput")
         self.check_environment("PROTON_USE_SDL", "sdlinput")
         self.check_environment("PROTON_USE_PIPEWIRE", "pipewire")
+        self.check_environment("PROTON_SPATIAL_SOUND", "spatialsound")
         self.check_environment("PROTON_FSR4_INDICATOR", "fsr4hud")
         self.check_environment("PROTON_DLSS_INDICATOR", "dlsshud")
         self.check_environment("PROTON_NATIVE_AGS", "nativeags")
@@ -2053,6 +2054,9 @@ class Session:
 
         if "pipewire" not in self.compat_config:
             self.env.setdefault("WINE_AUDIO_DRIVER", "pulse,alsa")
+
+        if "spatialsound" not in self.compat_config:
+            self.env["WINE_SPATIAL_SOUND"] = "0"
 
         self.check_environment("DXVK_NVAPI_VKREFLEX", "vkreflex")
         if "vkreflex" in self.compat_config and "disablenvapi" not in self.compat_config and utilities.is_driver_loaded({'nvidia'}):
