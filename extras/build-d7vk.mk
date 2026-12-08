@@ -15,7 +15,7 @@ D7VK_MESON_ARGS += -Denable_dxgi=false -Denable_d3d8=false -Denable_d3d10=false 
 D7VK_i386_MESON_ARGS = --bindir=$(D7VK_i386_DST)/lib/wine/d7vk/i386-windows
 D7VK_HOST_DEPENDS = glslang
 
-D7VK_i386_CFLAGS = -O3 -mno-avx $(i386_SANITY_FLAGS)
+D7VK_i386_CFLAGS = -O3 $(i386_SANITY_FLAGS)
 D7VK_LDFLAGS = -static -static-libgcc -static-libstdc++
 
 $(eval $(call rules-source,d7vk,$(SRCDIR)/extras/d7vk))
