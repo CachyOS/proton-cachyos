@@ -4,7 +4,6 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - 'cachyos_*_*/main'
       - 'cachyos_*_*/dev'
 
 concurrency:
