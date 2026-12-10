@@ -2279,7 +2279,7 @@ class Session:
             # This is required for OpenGL to work on winewayland
             self.env["WINE_USE_EGL"] = "1"
             # FSHack is not needed on winewayland
-            self.env["WINE_DISABLE_FULLSCREEN_HACK"] = "1"
+            self.env.setdefault("WINE_DISABLE_FULLSCREEN_HACK", "1")
             # Enable the move hack
             self.env.setdefault("WINE_MOVE_HACK", "1")
             # It is not possible for winewayland to support xalia since
