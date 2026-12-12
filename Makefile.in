@@ -631,7 +631,7 @@ FFMPEG_i386-unix_CONFIGURE_ARGS := \
 	--target-os=linux
 
 FFMPEG_i386-unix_CONFIGURE_ARGS += \
-	--optflags="$(CFLAGS) $(i386_CFLAGS)"
+	--optflags="$(FFMPEG_CFLAGS) $(i386_CFLAGS) $(CFLAGS)"
 
 FFMPEG_x86_64-unix_CONFIGURE_ARGS := \
 	--cross-prefix=x86_64-linux-gnu- \
@@ -639,12 +639,15 @@ FFMPEG_x86_64-unix_CONFIGURE_ARGS := \
 	--target-os=linux
 
 FFMPEG_x86_64-unix_CONFIGURE_ARGS += \
-	--optflags="$(CFLAGS) $(x86_64_CFLAGS)"
+	--optflags="$(FFMPEG_CFLAGS) $(x86_64_CFLAGS) $(CFLAGS)"
 
 FFMPEG_aarch64-unix_CONFIGURE_ARGS := \
 	--cross-prefix=aarch64-linux-gnu- \
 	--arch=aarch64 \
 	--target-os=linux
+
+FFMPEG_aarch64-unix_CONFIGURE_ARGS += \
+	--optflags="$(FFMPEG_CFLAGS) $(aarch64_CFLAGS) $(CFLAGS)"
 
 FFMPEG_i386_DEPENDS += $(LIBWEBP_DEPENDENCY)
 FFMPEG_i386_DEPENDS += $(XZ_DEPENDENCY)
