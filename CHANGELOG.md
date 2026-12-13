@@ -1,3 +1,64 @@
+### Version 11.0-20261203
+* Proton (SLR and Native)
+   - Updated to Proton Experimental [`experimental-11.0-20261203b`](https://github.com/ValveSoftware/Proton/tree/experimental-11.0-20261203b).
+   - The `winepipewire.drv` driver has received a lot for improvements, along with improvements to DualSense controllers. The many changes are listed below. Thanks to @M0n7y5.
+      * **PipeWire driver**
+         + Plug and unplug audio devices while a game runs: headsets, USB DACs and the DualSense are picked up without restarting the game.
+         + Games follow when you change the default output or input.
+         + Games are told when PipeWire restarts or a device disappears, so they can recover instead of going silent.
+         + Headsets, headphones and HDMI outputs show up as such, and voice chat gets its own PipeWire role.
+         + Pro-audio interfaces without speaker positions now play in stereo instead of failing.
+         + Fixed audio timing breaking after about 25 hours of uptime.
+         + Fixed a rare hang when a program closes right after starting audio.
+      * **mmdevapi**
+         + Spatial audio: 3D sound on headphones through Steam Audio, for games that support Windows Sonic. Set `PROTON_SPATIAL_SOUND=1` to turn it on.
+         + DualSense haptics no longer stay off after a replug or reboot.
+      * **XAudio2, DirectSound, waveOut**
+         + Games now notice a lost audio device, like on Windows.
+         + DirectSound and waveIn on the default device reopen by themselves after the device is lost.
+         + waveOut no longer drops audio when the default device is set again to the same device.
+   - On CachyOS kernels, you can also use @M0n7y5's [vDS-Mango](https://github.com/M0n7y5/vds-mango) to make a DualSense on Bluetooth look like it is using a cable, which enables cable-only functionality such as haptic feedback, adaptive triggers, the speaker, the microphone and the headphone jack through Bluetooth.
+   - The `winewayland.drv` driver has also received a few updates, including support for animated cursors and fixing keyboard layout issues. Thanks to @BananaWorks07.
+   - Updated fshack's FSR1 `WINE_FULLSCREEN_FSR` upscaler to fix black screen issues with Mesa, fix the `lite` variant of the upscaler (availabe through `WINE_FULLSCREEN_FSR=lite`), add fp16 support for drivers/GPUs that support the required extensions and add RCAS sharpening at native resolution when FSR1 is enabled. Thanks to @pythonlover02.
+   - Re-introduced a fix for memory leaks in Unity games. Original patch by @BananaWorks07, rebased by @NelloKudo.
+   - Backported a performance improvement from upstream wine which stores the per-process memory views in an rbtree. Issue: https://bugs.winehq.org/show_bug.cgi?id=60868
+   - Added the ability to set custom dlls for upscalers, for example `PROTON_FSR4_UPGRADE=/path/to/alternate/amdxcffx64.dll`, which is useful to provide your own dlls, such as version `4.1.2` of FSR4 from the AMD driver. `PROTON_FSR4_UPGRADE` and `PROTON_MLFG_UPGRADE` can again be used as pass-through options for `FSR4_UPGRADE` and `MLFG_UPGRADE` respectively.
+   - Added the ability to select the upscaler model for FSR4 version `4.1.2` using `FSR4_MODEL`, also aliased as `PROTON_FSR4_MODEL`. The possible values are `fp8`, `int8`, `int8_lite` and `int8_rdna2`. Thanks to @noel-personal. PR: https://github.com/CachyOS/proton-cachyos/pull/340.
+   - Apply the needed `DXVK_NVAPI_DRS_SETTINGS` configuration when `PROTON_ENABLE_NGX_UPDATER` is used to utilize the updated models by default. `PROTON_ENABLE_NGX_UPDATER` is the equivalent of `PROTON_DLSS_UPGRADE` but backed by the NVidia driver. This option will also upgrade Streamline for the games that use it, and it will be the preferred way in the future.
+   - Removed the custom prefix version which caused error messages while the prefixes where migrated between Proton versions.
+   - Updated `d7vk` to [`v2.5`](https://github.com/WinterSnowfall/d7vk/releases/tag/v2.5).
+   - Updated `dxvk-sarek` to [`v1.15.0`](https://github.com/pythonlover02/dxvk-sarek/releases/tag/v1.15.0).
+   - Updated `vkd3d-low-latency` to [`low-latency-3.2`](https://github.com/netborg-afps/vkd3d-low-latency/releases/tag/low-latency-3.2).
+   - Updated `protonfixes` to [`1.0.15-1984-g38d5fdc`](https://github.com/Open-Wine-Components/umu-protonfixes/commit/38d5fdc).
+* Proton (SLR only)
+   - None
+* Proton (Native only)
+   - None
+* Wine (Standalone)
+   - None
+
+> [!IMPORTANT]
+> This is the first release that also contains Proton built with the LLVM toolchain. Thanks to upstream work,
+> these builds are quite usable nowadays, to the point that we felt they could be included for experimentation.
+> They are differentated from the regular builds by the `-llvm` suffix. Use them at your own discretion but **expect issues**.
+
+Brought to you by The Berries, [🍌](https://github.com/BananaWorks07) [🍈](https://github.com/NelloKudo) [🥭](https://github.com/M0n7y5) [🍊](https://github.com/CommandMC) [🍋](https://github.com/loathingKernel), and their seasonal friends.
+
+> [!IMPORTANT]
+> I know that we have a lot of different packages that might cause confusion. Our suggestion is to be conservative and use `x86_64`.
+> Feel free to experiment and see which fits better for your system of course.
+
+> [!NOTE]
+> * For Wayland specific flags and options, please refer to: https://github.com/Etaash-mathamsetty/Proton/blob/em-10/docs/EM-ADDITIONS.md
+> * For FSR4 related documentation, please refer to: https://github.com/Etaash-mathamsetty/Proton/blob/em-10/docs/FSR4.md
+> * For `dxvk-sarek` specific options to tune its behavior refer to: https://github.com/pythonlover02/DXVK-Sarek?tab=readme-ov-file#shader-compilation
+> * For `dxvk-low-latency` related options to tune its behavior refer to: https://github.com/netborg-afps/dxvk-low-latency?tab=readme-ov-file#dxvk-low-latency
+> * For `vkd3d-low-latency` related options to tune its behavior refer to: https://github.com/netborg-afps/vkd3d-low-latency?tab=readme-ov-file#vkd3d-low-latency
+
+**Base:** https://github.com/ValveSoftware/Proton/tree/experimental-11.0-20261203b
+
+---
+
 ### Version 11.0-20261015
 * Proton (SLR and Native)
    - Bugfix release based on [`cachyos-11.0-20261014-slr`](https://github.com/CachyOS/proton-cachyos/releases/tag/cachyos-11.0-20261014-slr)
@@ -994,11 +1055,12 @@ required updates.
 * Proton (SLR and Native)
    - Update release to address a few concerns around `DXVK-GPLALL` in the previous one, based on [`10.0-20260227`](https://github.com/ValveSoftware/Proton/tree/experimental-10.0-20260227).
    - Due to issues reported with `DXVK-GPLALL`, for example introducing lag-spikes when `gplasync` was disabled, it has been replaced with the individual patchsets from [dxvk-low-latency](https://github.com/netborg-afps/dxvk/) and [dxvk-gplasync](https://gitlab.com/Ph42oN/dxvk-gplasync/), without further modifications. Accordingly, a couple of convenience options have been introduced to exclusively enable only one of the components instead of both. We refer to this version as `dxvk-llasync` internally for convenience, but it is **NOT** a fork or its own project. The newly introduced configuration is as follows.
-     | Environment variable | Description |
-     |----------------------|-------------|
-     | `PROTON_DXVK_LLASYNC`    | When set to `1` it will enable the alternative DXVK with default configuration. This means that both `lowlatency` and `gplasync` will be enabled. This option **SHOULD NOT** be used with anti-cheat/multiplayer games. |
-     | `PROTON_DXVK_LOWLATENCY` | When set to `1` it will enable the alternative DXVK with configuration to enable only the `low-latency` component. The configuration is applied by appending to `DXVK_CONFIG` and is equivalent to `DXVK_CONFIG="dxvk.enableAsync=False"`. This option should make it safe to use with anti-cheat/multiplayer games. |
-     | `PROTON_DXVK_GPLASYNC`   | When set to `1` it will enable the alternative DXVK with configuration to enable only the `gplasync` component. The configuration is applied by appending to `DXVK_CONFIG` and is equivalent to `DXVK_CONFIG="dxvk.framePace=max-frame-latency"`. This option **SHOULD NOT** be used with anti-cheat/multiplayer games. |
+     
+    | Environment variable | Description |
+    |----------------------|-------------|
+    | `PROTON_DXVK_LLASYNC`    | When set to `1` it will enable the alternative DXVK with default configuration. This means that both `lowlatency` and `gplasync` will be enabled. This option **SHOULD NOT** be used with anti-cheat/multiplayer games. |
+    | `PROTON_DXVK_LOWLATENCY` | When set to `1` it will enable the alternative DXVK with configuration to enable only the `low-latency` component. The configuration is applied by appending to `DXVK_CONFIG` and is equivalent to `DXVK_CONFIG="dxvk.enableAsync=False"`. This option should make it safe to use with anti-cheat/multiplayer games. |
+    | `PROTON_DXVK_GPLASYNC`   | When set to `1` it will enable the alternative DXVK with configuration to enable only the `gplasync` component. The configuration is applied by appending to `DXVK_CONFIG` and is equivalent to `DXVK_CONFIG="dxvk.framePace=max-frame-latency"`. This option **SHOULD NOT** be used with anti-cheat/multiplayer games. |
 
      When any of these options is used, the number of DXVK compiler threads is set to `NUMBER_OF_CPUS - 2` with a lower limit of `3`. I.e, if your CPU has 8 threads, DXVK will use up to 6, if your CPU has 4 threads it will use up to 3. This is meant to help with interactivity when compiling shaders during gameplay.
 * Proton (SLR specific)
