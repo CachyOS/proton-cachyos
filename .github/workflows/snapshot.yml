@@ -35,7 +35,7 @@ jobs:
         echo "tag_abbrev=$tag_abbrev" >> $GITHUB_OUTPUT
         echo "tag_offset=$(git rev-list $tag_abbrev..HEAD --count)" >> $GITHUB_OUTPUT
         echo "sha_short=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
-        echo "full_desc=$(git describe --long --tags --exclude '*nightly*')" >> $GITHUB_OUTPUT
+        echo "full_desc=$(git describe --long --tags --exclude '*nightly*' --match '*-base')" >> $GITHUB_OUTPUT
         echo "branch=${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}" >> $GITHUB_OUTPUT
 
   build:
