@@ -2558,7 +2558,7 @@ class Session:
                 argv = [g_proton.wine_bin]
         else:
             if "UMU_ID" in os.environ:
-                append_to_env_str(self.env, "WINEDLLOVERRIDES", "lsteamclient=d", ";")
+                prepend_to_env_str(self.env, "WINEDLLOVERRIDES", "lsteamclient=d", ";")
             if g_proton.host_pe_arch == "x86_64-windows":
                 #run with winepreloader directly to avoid restart through start.exe
                 self.env["WINELOADERNOEXEC"] = "1"
