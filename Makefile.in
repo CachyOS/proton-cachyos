@@ -1000,6 +1000,10 @@ WINE_CFLAGS += \
   -Wno-stringop-overflow \
   -Wno-incompatible-pointer-types \
 
+WINE_i386_CFLAGS = -O2
+WINE_x86_64_CFLAGS = -O2
+WINE_aarch64_CFLAGS = -O2
+
 WINE_AUTOCONF_ARGS = \
   --with-mingw=$(MINGW_TYPE) \
   --enable-build-id \
