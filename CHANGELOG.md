@@ -1,3 +1,39 @@
+### Version 11.0-20261204
+* Proton (SLR and Native)
+   - Bugfix release based on [`cachyos-11.0-20261203-slr`](https://github.com/CachyOS/proton-cachyos/releases/tag/cachyos-11.0-20261203-slr)
+   - Fixed white screen on certain games, such **Fortnite** and **Caravan SandWitch**, when using `winewayland.drv`. Thanks to @BananaWorks07. Issue: https://github.com/CachyOS/proton-cachyos/issues/362
+   - Worked around an issue which caused **Final Fantasy XII: The Zodiac Age** to not launch. This is a temporary workaround, pending further investigation, and works only on the regular `x86_64` and `x86_64_v3` builds. Issue: https://github.com/CachyOS/proton-cachyos/issues/183
+   - Updated `dxvk` to fix an issue with the hud not rendering with `winewayland.drv` under certain conditions.
+   - Updated `protonfixes` to remove a broken fix.
+* Proton (SLR only)
+   - None
+* Proton (Native only)
+   - None
+* Wine (Standalone)
+   - None
+
+Brought to you by The Berries, [🍌](https://github.com/BananaWorks07) [🍈](https://github.com/NelloKudo) [🥭](https://github.com/M0n7y5) [🍊](https://github.com/CommandMC) [🍋](https://github.com/loathingKernel), and their seasonal friends.
+
+> [!IMPORTANT]
+> This release also contains Proton built with the LLVM toolchain. Thanks to upstream work, these builds
+> are quite usable nowadays, to the point that we felt they could be included for experimentation.
+> They are differentated from the regular builds by the `-llvm` suffix. Use them at your own discretion but **expect issues**.
+
+> [!IMPORTANT]
+> I know that we have a lot of different packages that might cause confusion. Our suggestion is to be conservative and use `x86_64`.
+> Feel free to experiment and see which fits better for your system of course.
+
+> [!NOTE]
+> * For Wayland specific flags and options, please refer to: https://github.com/Etaash-mathamsetty/Proton/blob/em-10/docs/EM-ADDITIONS.md
+> * For FSR4 related documentation, please refer to: https://github.com/Etaash-mathamsetty/Proton/blob/em-10/docs/FSR4.md
+> * For `dxvk-sarek` specific options to tune its behavior refer to: https://github.com/pythonlover02/DXVK-Sarek?tab=readme-ov-file#shader-compilation
+> * For `dxvk-low-latency` related options to tune its behavior refer to: https://github.com/netborg-afps/dxvk-low-latency?tab=readme-ov-file#dxvk-low-latency
+> * For `vkd3d-low-latency` related options to tune its behavior refer to: https://github.com/netborg-afps/vkd3d-low-latency?tab=readme-ov-file#vkd3d-low-latency
+
+**Base:** https://github.com/ValveSoftware/Proton/tree/experimental-11.0-20261203b
+
+---
+
 ### Version 11.0-20261203
 * Proton (SLR and Native)
    - Updated to Proton Experimental [`experimental-11.0-20261203b`](https://github.com/ValveSoftware/Proton/tree/experimental-11.0-20261203b).
