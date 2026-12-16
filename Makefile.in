@@ -551,6 +551,7 @@ FFMPEG_CONFIGURE_ARGS += \
 	--enable-zlib \
 	--enable-libvpx \
 	--enable-libvorbis \
+	--disable-vulkan \
 	--enable-decoder=indeo5 \
 	--enable-decoder=adpcm_ms \
 	--enable-decoder=mpegvideo \
