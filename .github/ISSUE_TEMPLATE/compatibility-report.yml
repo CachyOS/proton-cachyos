@@ -129,8 +129,9 @@ body:
     attributes:
       label: Log from Proton-CachyOS-SLR
       description: |
-        Add `PROTON_LOG=1 %command%` to the game's launch options and attach the generated `$HOME/steam-$APPID.log` file.
+        Add `PROTON_LOG=1 %command%` to the game's launch options and attach the generated `$HOME/steam-$APPID-$VERSION.log` file.
         For video/audio issues use `PROTON_LOG="+mfplat,+quartz,+wmvcore,+wmadec,+dmo" %command%` instead.
+        For winewayland.drv issues use `PROTON_LOG="+waylanddrv" %command%` instead. You might also need to use `WAYLAND_DEBUG=1` per-case. 
         Logs compress well if needed.
     validations:
       required: true
@@ -142,6 +143,8 @@ body:
       description: |
         Helps identify whether the issue is specific to Proton-CachyOS or upstream.
         Add `PROTON_LOG=1 %command%` to the game's launch options and attach the generated log.
+        For video/audio issues use `PROTON_LOG="+mfplat,+quartz,+wmvcore,+wmadec,+dmo" %command%` instead.
+        For winewayland.drv issues use `PROTON_LOG="+waylanddrv" %command%` instead. You might also need to use `WAYLAND_DEBUG=1` per-case.
     validations:
       required: true
 
@@ -152,6 +155,8 @@ body:
       description: |
         Only include if the issue was first noticed in the native (non-SLR) version.
         Add `PROTON_LOG=1 %command%` to the game's launch options and attach the generated log.
+        For video/audio issues use `PROTON_LOG="+mfplat,+quartz,+wmvcore,+wmadec,+dmo" %command%` instead.
+        For winewayland.drv issues use `PROTON_LOG="+waylanddrv" %command%` instead. You might also need to use `WAYLAND_DEBUG=1` per-case. 
 
   - type: textarea
     id: additional
