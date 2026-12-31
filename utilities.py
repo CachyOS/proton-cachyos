@@ -183,8 +183,6 @@ def primary_gpu_supports_vulkan(
 
     grouped: dict[VkPhysicalDeviceType, list[GPU]] = defaultdict(list)
     for gpu in get_vulkan_gpus():
-        # Append instead of groupby(): groupby() only joins neighbouring devices of the same type, so with the
-        # enumeration order discrete, integrated, discrete the second assignment replaced the first discrete GPU.
         if (
             not device_filter or
             device_filter in gpu.deviceName or
