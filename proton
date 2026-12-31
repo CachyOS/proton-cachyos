@@ -1208,6 +1208,7 @@ class CompatData:
                 if use_dxvk_sarek:
                     use_nvapi = False
                     dxvk_path = "dxvk-sarek/"
+                    dxvkfiles += ["d3d9_gl", "dxgi_gl", "d3d11_gl"]
                 elif use_dxvk_lowlatency:
                     dxvk_path = "dxvk-low-latency/"
                 else:
